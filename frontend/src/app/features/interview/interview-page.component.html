@@ -1,0 +1,170 @@
+<div class="relative min-h-screen bg-background">
+  <div class="interview-canvas" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--vertical"></div>
+    <div class="ambient-glow ambient-glow--accent"></div>
+  </div>
+  <app-navbar mode="interview" />
+
+  <main class="interview-workspace flex min-h-screen flex-col pt-16 md:h-screen">
+    @if (currentQuestion(); as question) {
+      <header class="border-b border-white/5 bg-surface/40 px-4 py-3 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xs font-semibold uppercase tracking-wide text-indigo-300">
+              {{ isDemo() ? 'Demo interview' : readOnly() ? 'Interview review' : 'Live session' }}
+            </h1>
+            <p class="mt-1 text-sm font-semibold text-foreground">
+              {{ candidate().role }} — {{ candidate().name }}
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            @if (question.difficulty) {
+              <span class="status-badge status-badge--medium">{{ question.difficulty }}</span>
+            }
+            <span class="status-badge status-badge--active">
+              Q{{ currentQuestionIndex() + 1 }}/{{ questions().length }}
+            </span>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center gap-3 text-xs">
+          <span class="text-muted">Progress</span>
+          <div class="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-white/5" aria-hidden="true">
+            <div
+              class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-400"
+              [style.width.%]="progressPercentage()"
+            ></div>
+          </div>
+          <span class="font-medium text-foreground">{{ progressPercentage() }}%</span>
+        </div>
+      </header>
+
+      <div class="flex min-h-0 flex-1 flex-col md:flex-row">
+        <section class="flex min-w-0 flex-1 flex-col md:overflow-y-auto" aria-label="Question and answer">
+          <div class="border-b border-white/5 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Question</h2>
+              @if (question.skill) {
+                <span class="rounded-md border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-xs text-indigo-300">
+                  {{ question.skill }}
+                </span>
+              }
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-foreground">{{ question.question }}</p>
+          </div>
+
+          <div class="flex flex-1 flex-col p-4 sm:p-5">
+            <div class="mb-3 flex items-center justify-between text-xs text-muted">
+              <label for="interview-answer">{{ isDemo() ? 'Sample answer' : 'Answer' }}</label>
+              @if (!readOnly()) {
+                <span>{{ answer().length }} characters</span>
+              }
+            </div>
+            <textarea
+              id="interview-answer"
+              class="min-h-40 flex-1 rounded-lg border border-white/10 bg-[#090d19] px-4 py-3 font-mono text-sm text-foreground outline-none focus:ring-1 focus:ring-indigo-400/40"
+              [value]="answer()"
+              [readonly]="readOnly() || !!pendingAction()"
+              [placeholder]="readOnly() ? 'No answer saved.' : 'Type your answer here…'"
+              (input)="onAnswerChange($event)"
+            ></textarea>
+          </div>
+
+          <div class="border-y border-white/5 bg-surface/40 px-4 py-3 sm:px-5">
+            @if (errorMessage()) {
+              <p class="mb-3 text-sm text-rose-300" role="alert">{{ errorMessage() }}</p>
+            }
+            @if (pendingAction()) {
+              <p class="mb-3 text-sm text-muted" role="status">{{ pendingAction() }}</p>
+            }
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              @if (!readOnly()) {
+                <button
+                  type="button"
+                  class="btn-primary"
+                  [disabled]="!canEvaluate()"
+                  (click)="evaluateAnswer()"
+                >
+                  <svg lucideSparkles class="size-4" aria-hidden="true" />
+                  Evaluate
+                </button>
+              }
+              @if (currentQuestionIndex() > 0) {
+                <button
+                  type="button"
+                  class="rounded-lg bg-white/5 px-4 py-2 text-sm font-medium text-foreground hover:bg-white/10 disabled:opacity-50"
+                  [disabled]="!!pendingAction()"
+                  (click)="previousQuestion()"
+                >
+                  Previous
+                </button>
+              }
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg bg-white/5 px-4 py-2 text-sm font-medium text-foreground hover:bg-white/10 disabled:opacity-50"
+                [disabled]="!!pendingAction()"
+                (click)="nextQuestion()"
+              >
+                @if (!isLastQuestion()) {
+                  Next
+                } @else if (isDemo()) {
+                  Back to home
+                } @else {
+                  {{ readOnly() ? 'Back to history' : 'Finish' }}
+                }
+                <svg lucideArrowRight class="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside
+          class="space-y-3 border-white/5 bg-surface/30 p-4 md:w-72 md:shrink-0 md:overflow-y-auto md:border-l"
+          aria-label="Evaluation feedback"
+        >
+          @if (currentEvaluation(); as feedback) {
+            <div class="rounded-lg border border-indigo-500/20 bg-indigo-500/5 p-4" aria-live="polite">
+              <h2 class="text-xs font-medium uppercase tracking-wider text-indigo-300">
+                {{ isDemo() ? 'Sample score' : 'AI score' }}
+              </h2>
+              <p class="mt-3 text-4xl font-bold text-indigo-200">
+                {{ (feedback.score ?? 0) * 10 }}<span class="text-lg text-indigo-400/60">/100</span>
+              </p>
+            </div>
+            @for (group of [
+              { title: 'Strengths', items: feedback.strengths },
+              { title: 'Weaknesses', items: feedback.weaknesses },
+              { title: 'Improvements', items: feedback.improvements }
+            ]; track group.title) {
+              @if (group.items?.length) {
+                <section class="rounded-lg border border-white/10 bg-white/5 p-3.5">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    {{ group.title }}
+                  </h3>
+                  <ul class="mt-2.5 list-inside list-disc space-y-1.5 text-sm text-foreground">
+                    @for (item of group.items; track $index) {
+                      <li>{{ item }}</li>
+                    }
+                  </ul>
+                </section>
+              }
+            }
+          } @else {
+            <p class="rounded-lg border border-white/10 bg-white/5 p-3.5 text-sm text-muted">
+              {{ readOnly() ? 'No feedback saved.' : 'Evaluate your answer to see feedback here.' }}
+            </p>
+          }
+        </aside>
+      </div>
+    } @else {
+      <div class="px-5 py-8 text-sm text-muted">
+        @if (loading()) {
+          <p role="status">Loading interview…</p>
+        } @else if (errorMessage()) {
+          <p role="alert">{{ errorMessage() }}</p>
+        } @else {
+          <p>This session has no saved questions or answers.</p>
+        }
+      </div>
+    }
+  </main>
+</div>

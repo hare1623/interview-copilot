@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+
+.interview-workspace {
+  position: relative;
+  z-index: 1;
+}
+
+// ─── Canvas & Ambient Lighting ──────────────────────────────────────
+.interview-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #070b19 0%, #0a0e1a 50%, #06080f 100%);
+  pointer-events: none;
+}
+
+.ambient-glow {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(100px);
+}
+
+.ambient-glow--vertical {
+  top: -20%;
+  left: 50%;
+  width: 2px;
+  height: 140%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(99, 102, 241, 0.3) 0%,
+    rgba(99, 102, 241, 0.15) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 60px 30px rgba(99, 102, 241, 0.2);
+}
+
+.ambient-glow--accent {
+  top: 20%;
+  right: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12), transparent 70%);
+}
+
+// ─── Status Badges ──────────────────────────────────────────────────
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.status-badge--medium {
+  border-color: rgba(168, 85, 247, 0.35);
+  background: rgba(168, 85, 247, 0.1);
+  color: rgb(221, 214, 254);
+}
+
+.status-badge--active {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: rgb(52, 211, 153);
+}
+
+// ─── Buttons ────────────────────────────────────────────────────────
+button[type='button'] {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Textarea Editor ────────────────────────────────────────────────
+textarea {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  color: inherit;
+  background-color: inherit;
+  border-color: inherit;
+  padding: inherit;
+  resize: vertical;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+// ─── Responsive ─────────────────────────────────────────────────────
+@media (max-width: 640px) {
+  .hidden {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\\:flex {
+    display: flex;
+  }
+
+  .md\\:flex-col {
+    flex-direction: column;
+  }
+
+  .md\\:overflow-y-auto {
+    overflow-y: auto;
+  }
+}

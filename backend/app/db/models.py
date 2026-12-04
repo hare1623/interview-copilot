@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text
+from sqlalchemy import Column, Integer, String, Text, text
 from sqlalchemy.dialects.postgresql import JSON
 from sqlalchemy import ForeignKey
 from sqlalchemy import DateTime
@@ -25,6 +25,8 @@ class CandidateProfile(Base):
     domains = Column(Text)
 
     summary = Column(Text)
+
+    resume_path = Column(String, nullable=True)
 
 
 class InterviewQuestion(Base):
@@ -58,6 +60,8 @@ class InterviewSession(Base):
 
     status = Column(String, default="started")
 
+    current_question_index = Column(Integer, nullable=False, server_default=text("0"))
+
 
 class InterviewAnswer(Base):
 
@@ -76,3 +80,20 @@ class InterviewAnswer(Base):
     score = Column(Integer)
 
     feedback = Column(Text)
+
+
+class InterviewQuestionSnapshot(Base):
+
+    __tablename__ = "interview_question_snapshots"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    session_id = Column(Integer, ForeignKey("interview_sessions.id"))
+
+    question_id = Column(Integer)
+
+    skill = Column(String)
+
+    difficulty = Column(String)
+
+    question = Column(Text)

@@ -1,0 +1,102 @@
+<div class="relative min-h-screen overflow-x-hidden">
+  <div class="history-page-canvas" aria-hidden="true">
+    <div class="ambient-blob ambient-blob--hero"></div>
+    <div class="ambient-blob ambient-blob--left"></div>
+  </div>
+
+  <app-navbar mode="history" />
+
+  <main class="marketing-main-offset relative w-full min-w-0 px-4 sm:px-6 lg:px-8">
+    <div class="fade-in-up mx-auto w-full min-w-0 max-w-4xl">
+      <header class="mb-10 text-center sm:mb-12">
+        <span class="page-badge">
+          <svg lucideSparkles class="size-3.5" aria-hidden="true" />
+          Session History
+        </span>
+        <h1 class="mt-4 text-2xl font-bold tracking-tight text-foreground sm:mt-5 sm:text-4xl">
+          Interview <span class="gradient-text">History</span>
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted sm:mt-5 sm:text-lg">
+          Pick up an interview where you left off, or revisit a completed session.
+        </p>
+      </header>
+
+      @if (isLoading()) {
+        <section class="history-empty glass-panel p-8 text-center sm:p-12" aria-live="polite">
+          <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-indigo-500/25 bg-indigo-500/10">
+            <svg lucideHistory class="size-6 animate-pulse text-indigo-300" aria-hidden="true" />
+          </span>
+          <p class="text-base font-medium text-foreground">Loading your sessions…</p>
+        </section>
+      } @else if (errorMessage()) {
+        <section class="history-empty glass-panel p-8 text-center sm:p-12" role="alert">
+          <p class="text-base font-medium text-foreground">Couldn’t load session history</p>
+          <p class="mt-2 text-sm text-muted">{{ errorMessage() }}</p>
+          <button type="button" class="history-secondary-action mt-6" (click)="loadSessions()">
+            Try again
+          </button>
+        </section>
+      } @else if (sessions().length === 0) {
+        <section class="history-empty glass-panel p-8 text-center sm:p-12">
+          <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-indigo-500/25 bg-indigo-500/10">
+            <svg lucideHistory class="size-6 text-indigo-300" aria-hidden="true" />
+          </span>
+          <p class="text-base font-medium text-foreground">No sessions yet</p>
+          <p class="mt-2 text-sm text-muted">
+            Upload your resume to start your first interview session.
+          </p>
+          <a class="history-primary-action mt-6" routerLink="/upload">
+            Start an interview
+            <svg lucideArrowRight class="size-4" aria-hidden="true" />
+          </a>
+        </section>
+      } @else {
+        <section class="space-y-4" aria-label="Interview sessions">
+          @for (session of sessions(); track session.session_id) {
+            <article class="history-card glass-panel">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="truncate text-base font-semibold text-foreground sm:text-lg">
+                    {{ session.candidate.name || 'Candidate' }}
+                  </h2>
+                  <span
+                    class="history-status"
+                    [class.history-status--complete]="isCompleted(session)"
+                  >
+                    {{ isCompleted(session) ? 'Completed' : session.can_resume ? 'In progress' : 'Archived' }}
+                  </span>
+                </div>
+                <p class="mt-1 text-sm text-muted">
+                  {{ session.candidate.role || 'Interview session' }}
+                  <span class="mx-1.5 text-muted/50">·</span>
+                  {{ session.started_at ? (session.started_at | date: 'mediumDate') : 'Date unavailable' }}
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+                  <span>{{ session.total_questions }} questions</span>
+                  <span>{{ session.answered_questions }} answered</span>
+                  <span>{{ session.progress }}% complete</span>
+                </div>
+                <div class="mt-2 h-1.5 max-w-xl overflow-hidden rounded-full bg-white/5">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-400 transition-[width]"
+                    [style.width.%]="session.progress"
+                  ></div>
+                </div>
+              </div>
+
+              <a
+                class="history-primary-action history-card-action"
+                [routerLink]="['/interview', session.session_id]"
+                [attr.aria-label]="(session.can_resume ? 'Continue' : 'Review') + ' interview for ' + session.candidate.name"
+              >
+                {{ session.can_resume ? 'Continue' : 'Review' }}
+                <svg lucideArrowRight class="size-4" aria-hidden="true" />
+              </a>
+            </article>
+          }
+        </section>
+      }
+    </div>
+  </main>
+</div>

@@ -1,13 +1,20 @@
 from fastapi import FastAPI
 from app.api.upload import router as upload_router
-from app.db.database import engine
-from app.db.models import Base
+from app.config import settings
+from app.db.database import initialize_database
 from app.api.analyze import router as analyze_router
 from app.api.interview import router as interview_router
 from app.exceptions.handlers import global_exception_handler
+from fastapi.middleware.cors import CORSMiddleware
 
-Base.metadata.create_all(bind=engine)
+initialize_database()
 app = FastAPI(debug=False)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.FRONTEND_ORIGINS,
+    allow_methods=["GET", "POST", "PUT"],
+    allow_headers=["Content-Type"],
+)
 app.add_exception_handler(Exception, global_exception_handler)
 app.include_router(upload_router, prefix="/upload", tags=["Upload"])
 app.include_router(analyze_router, prefix="/analyze", tags=["Analyze"])

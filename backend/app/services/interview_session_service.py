@@ -10,11 +10,11 @@ import json
 
 class InterviewSessionService:
 
-    def __init__(self):
+    def __init__(self, db: Session | None = None):
 
-        self.db: Session = SessionLocal()
+        self.db = db if db is not None else SessionLocal()
 
-        self.question_service = QuestionRetrievalService()
+        self.question_service = QuestionRetrievalService(self.db)
 
     def create_interview_session(self, candidate_id):
 
@@ -28,28 +28,16 @@ class InterviewSessionService:
 
             raise Exception("Candidate not found")
 
-        skills = json.loads(candidate.skills)
+        skills = json.loads(candidate.skills or "[]")
+        if not isinstance(skills, list):
+            skills = []
 
-        supported_skills = ["Angular"]
-
-        skills = [skill for skill in skills if skill in supported_skills]
-
-        print(skills)
-
-        questions = self.question_service.build_interview_set(skills)
-
-        interview_questions = []
-
-        for question in questions:
-
-            interview_questions.append(
-                {
-                    "question_id": question.get("question_id"),
-                    "skill": (question["metadata"]["skill"]),
-                    "difficulty": (question["metadata"]["difficulty"]),
-                    "question": (question["question"]),
-                }
-            )
+        interview_questions = self.question_service.build_profile_interview_set(
+            extracted_skills=skills,
+            experience_years=candidate.experience_years,
+            candidate_role=candidate.role,
+            profile_summary=candidate.summary,
+        )
 
         return {
             "candidate": {

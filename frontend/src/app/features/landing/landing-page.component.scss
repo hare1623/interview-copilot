@@ -1,0 +1,249 @@
+:host {
+  display: block;
+}
+
+#features,
+#workflow {
+  scroll-margin-top: 5rem;
+}
+
+// ─── Entrance animations ───────────────────────────────────────────
+.fade-in-up {
+  animation: fade-in-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fade-in-up-delay {
+  animation: fade-in-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.fade-in-section {
+  animation: fade-in-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ─── Hero ──────────────────────────────────────────────────────────
+.hero-headline {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero-subheadline {
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: rgb(161 161 170 / 0.95);
+}
+
+// ─── CTAs ──────────────────────────────────────────────────────────
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 50%, #6366f1 100%);
+  background-size: 200% 200%;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08) inset,
+    0 4px 24px -4px rgb(99 102 241 / 0.55),
+    0 0 40px -8px rgb(139 92 246 / 0.35);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-position 0.4s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-position: 100% 0;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12) inset,
+      0 8px 32px -4px rgb(99 102 241 / 0.65),
+      0 0 48px -6px rgb(139 92 246 / 0.45);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-foreground, #f4f4f5);
+  background: rgb(26 34 52 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgb(255 255 255 / 0.2);
+    background: rgb(26 34 52 / 0.85);
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ─── Dashboard mockup ──────────────────────────────────────────────
+.dashboard-stage {
+  position: relative;
+  perspective: 1200px;
+  min-width: 0;
+}
+
+.dashboard-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 2rem;
+  background: linear-gradient(
+    135deg,
+    rgb(99 102 241 / 0.25) 0%,
+    rgb(139 92 246 / 0.15) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  animation: dashboard-glow-pulse 6s ease-in-out infinite;
+}
+
+.dashboard-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(
+    165deg,
+    rgb(17 24 39 / 0.85) 0%,
+    rgb(11 15 25 / 0.75) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.04) inset,
+    0 24px 64px -16px rgb(0 0 0 / 0.6),
+    0 0 80px -20px rgb(99 102 241 / 0.25);
+  backdrop-filter: blur(24px);
+}
+
+.dashboard-float {
+  animation: dashboard-float 8s ease-in-out infinite;
+}
+
+.dashboard-inner-card {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  background: rgb(11 15 25 / 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.dashboard-inner-card--elevated {
+  border-color: rgb(99 102 241 / 0.22);
+  background: linear-gradient(135deg, rgb(99 102 241 / 0.08) 0%, rgb(11 15 25 / 0.6) 100%);
+  box-shadow: 0 4px 20px -8px rgb(99 102 241 / 0.2);
+}
+
+@keyframes dashboard-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotateX(1deg);
+  }
+}
+
+@keyframes dashboard-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+// ─── Feature cards ───────────────────────────────────────────────────
+.feature-card {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgb(99 102 241 / 0.35);
+    box-shadow:
+      0 24px 48px -16px rgb(0 0 0 / 0.45),
+      0 0 0 1px rgb(99 102 241 / 0.15),
+      0 0 32px -8px rgb(99 102 241 / 0.2);
+  }
+}
+
+// ─── Workflow ────────────────────────────────────────────────────────
+.workflow-icon {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.workflow-step:hover .workflow-icon {
+  transform: translateY(-2px);
+  border-color: rgb(129 140 248 / 0.5);
+  box-shadow: 0 0 24px -4px rgb(99 102 241 / 0.35);
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────
+.landing-footer {
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  background: linear-gradient(180deg, rgb(17 24 39 / 0.4) 0%, rgb(11 15 25 / 0.8) 100%);
+}
+
+@media (width < 640px) {
+  .dashboard-glow {
+    inset: -4%;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.875rem, 8vw, 2.5rem);
+  }
+}

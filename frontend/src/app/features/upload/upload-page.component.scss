@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+/* Slightly brighter page canvas — navbar stays on default dark glass */
+.upload-page-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #0e1424;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgb(99 102 241 / 0.26), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 95% 8%, rgb(139 92 246 / 0.16), transparent 50%),
+    radial-gradient(ellipse 45% 35% at 5% 40%, rgb(59 130 246 / 0.12), transparent 50%);
+}
+
+.upload-page-main {
+  position: relative;
+  z-index: 1;
+}
+
+.upload-page-blob--hero {
+  background: rgb(99 102 241 / 0.18);
+}
+
+.upload-page-blob--left {
+  background: rgb(59 130 246 / 0.1);
+}
+
+.upload-page-blob--right {
+  background: rgb(139 92 246 / 0.13);
+}
+
+.browse-files-btn {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(26 34 52 / 0.8);
+  color: rgb(244 244 245);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+
+  &:hover {
+    border-color: rgb(129 140 248 / 0.4);
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+    color: #fff;
+    box-shadow:
+      0 4px 20px -4px rgb(99 102 241 / 0.55),
+      0 0 32px -8px rgb(139 92 246 / 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.upload-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: linear-gradient(
+    165deg,
+    rgb(17 24 39 / 0.75) 0%,
+    rgb(11 15 25 / 0.65) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.04) inset,
+    0 24px 48px -20px rgb(0 0 0 / 0.55),
+    0 0 60px -24px rgb(99 102 241 / 0.2);
+  backdrop-filter: blur(20px);
+}
+
+.dropzone {
+  cursor: pointer;
+  border-radius: 0.875rem;
+  border: 1.5px dashed rgb(255 255 255 / 0.12);
+  background: rgb(11 15 25 / 0.35);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    border-color: rgb(99 102 241 / 0.45);
+    background: rgb(99 102 241 / 0.06);
+    box-shadow: 0 0 32px -12px rgb(99 102 241 / 0.25);
+  }
+
+  &--active {
+    border-color: rgb(129 140 248 / 0.6);
+    background: rgb(99 102 241 / 0.1);
+    box-shadow: 0 0 40px -10px rgb(99 102 241 / 0.35);
+    transform: scale(1.01);
+  }
+}
+
+.file-card {
+  border-radius: 0.875rem;
+  border: 1px solid rgb(16 185 129 / 0.25);
+  background: linear-gradient(
+    135deg,
+    rgb(16 185 129 / 0.08) 0%,
+    rgb(11 15 25 / 0.6) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgb(16 185 129 / 0.08) inset,
+    0 8px 24px -12px rgb(16 185 129 / 0.2);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: rgb(16 185 129 / 0.4);
+    box-shadow:
+      0 0 0 1px rgb(16 185 129 / 0.12) inset,
+      0 12px 28px -10px rgb(16 185 129 / 0.28);
+  }
+}
+
+.processing-panel {
+  border-radius: 1rem;
+  border: 1px solid rgb(99 102 241 / 0.25);
+  background: linear-gradient(
+    165deg,
+    rgb(99 102 241 / 0.1) 0%,
+    rgb(11 15 25 / 0.8) 50%,
+    rgb(139 92 246 / 0.08) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.05) inset,
+    0 0 80px -20px rgb(99 102 241 / 0.35);
+}
+
+.ai-loader-ring {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.ai-loader-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgb(99 102 241 / 0.15);
+}
+
+.ai-loader-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: rgb(129 140 248);
+  border-right-color: rgb(167 139 250);
+  animation: spin 1.1s linear infinite;
+  box-shadow: 0 0 24px rgb(99 102 241 / 0.45);
+}
+
+.processing-message {
+  animation: message-fade 0.5s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes message-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

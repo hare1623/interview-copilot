@@ -11,6 +11,7 @@ class CandidateProfileService:
         db = SessionLocal()
 
         candidate = CandidateProfile(
+            resume_path=profile_data.get("file_path"),
             name=profile_data.get("name"),
             role=profile_data.get("role"),
             experience_years=str(profile_data.get("experience_years")),

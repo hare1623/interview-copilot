@@ -1,0 +1,35 @@
+{
+  "candidate": {
+    "id": "cand_1",
+    "name": "Avery Chen",
+    "location": "San Francisco, CA",
+    "level": "Mid-level"
+  },
+
+  "questions": [
+    {
+      "id": "q1",
+      "category": "AI Architecture",
+      "difficulty": "Medium",
+      "text": "How would you design a scalable Angular interview workspace with live feedback and saved drafts?",
+      "sampleAnswer": "I would keep the editor and feedback in separate components. A route-scoped service would track the current question and answer, debounce draft writes, and wait for the last write before navigating. Evaluation responses would be tied to the question and answer that were submitted.",
+      "feedback": {
+        "score": 8,
+        "strengths": ["Separates editor state from feedback", "Connects evaluation results to the submitted answer"],
+        "improvements": ["Explain how retries and save failures would appear in the editor"]
+      }
+    },
+    {
+      "id": "q2",
+      "category": "Angular",
+      "difficulty": "Medium",
+      "text": "Explain how Angular signals and computed signals could track progress through an interview.",
+      "sampleAnswer": "I would use writable signals for the current question index and question list. A computed signal would derive the progress percentage from those two inputs and return zero for an empty list. The template would read the computed value directly.",
+      "feedback": {
+        "score": 9,
+        "strengths": ["Uses computed state for a derived value", "Handles the empty list"],
+        "improvements": ["Describe when progress should be persisted to the server"]
+      }
+    }
+  ]
+}

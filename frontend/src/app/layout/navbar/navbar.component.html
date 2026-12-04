@@ -1,0 +1,82 @@
+<header class="navbar">
+  <nav class="navbar__inner" [attr.aria-label]="mode() + ' navigation'">
+    <a href="/" class="navbar__brand group" (click)="onBrandClick($event)">
+      <span class="navbar__logo">
+        <svg lucideSparkles class="size-4 text-white" aria-hidden="true" />
+      </span>
+      <span class="navbar__title">{{ appName }}</span>
+    </a>
+
+    @if (config().centerLinks.length) {
+      <div class="navbar__center hidden sm:flex">
+        @for (link of config().centerLinks; track link.label) {
+          <a
+            [routerLink]="link.route"
+            [fragment]="link.fragment"
+            routerLinkActive="navbar__link--active"
+            [routerLinkActiveOptions]="{ exact: !link.fragment }"
+            class="navbar__link"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="hidden flex-1 sm:block" aria-hidden="true"></div>
+    }
+
+    @if (config().rightActions.length) {
+      <div class="navbar__actions">
+        @for (action of config().rightActions; track action.label) {
+          @if (action.requiresLeaveConfirm) {
+            <button
+              type="button"
+              class="navbar__action"
+              [class.navbar__action--primary]="action.variant === 'primary'"
+              [class.navbar__action--glass]="action.variant === 'glass'"
+              (click)="onActionClick(action, $event)"
+            >
+              @switch (action.icon) {
+                @case ('upload') {
+                  <svg lucideUpload class="size-3.5 sm:size-4" aria-hidden="true" />
+                }
+                @case ('history') {
+                  <svg lucideHistory class="size-3.5 sm:size-4" aria-hidden="true" />
+                }
+                @default {
+                  <svg lucideArrowRight class="size-3.5 sm:size-4" aria-hidden="true" />
+                }
+              }
+              <span class="navbar__action-label">{{ action.label }}</span>
+            </button>
+          } @else {
+            <a
+              [routerLink]="action.route"
+              routerLinkActive="navbar__action--active"
+              class="navbar__action"
+              [class.navbar__action--primary]="action.variant === 'primary'"
+              [class.navbar__action--glass]="action.variant === 'glass'"
+            >
+              @switch (action.icon) {
+                @case ('upload') {
+                  <svg lucideUpload class="size-3.5 sm:size-4" aria-hidden="true" />
+                }
+                @case ('history') {
+                  <svg lucideHistory class="size-3.5 sm:size-4" aria-hidden="true" />
+                }
+                @default {
+                  <svg lucideArrowRight class="size-3.5 sm:size-4" aria-hidden="true" />
+                }
+              }
+              <span class="navbar__action-label">{{ action.label }}</span>
+            </a>
+          }
+        }
+      </div>
+    }
+  </nav>
+</header>
+
+@if (showLeaveModal()) {
+  <app-confirmation-modal (onConfirm)="onModalConfirm()" (onCancel)="onModalCancel()" />
+}

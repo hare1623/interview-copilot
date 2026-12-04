@@ -1,5 +1,3 @@
-import json
-
 from app.services.ollama_service import OllamaService
 
 
@@ -12,21 +10,22 @@ class ProfileExtractionService:
     def extract_profile(self, resume_text):
 
         prompt = f"""
-You are an expert resume analyzer.
-
-Extract information ONLY from the provided resume.
-
-Do NOT hallucinate or assume skills.
+Extract candidate profile from this resume.
 
 Return ONLY valid JSON.
 
-Rules:
-- Do not add technologies not explicitly mentioned.
-- Domains should represent industries/business areas only.
-- Skills should contain technical skills only.
-- Keep summary concise.
+STRICT RULES:
+- Extract only information explicitly present in the provided text.
+- Leave unknown fields empty.
+- No markdown
+- No explanations
+- No extra text
+- Keep summary under 50 words
+- Keep skills maximum 8 items
+- Order skills by evidence and relevance to the candidate's role, most relevant first
+- Keep domains maximum 5 items
 
-Required JSON structure:
+Return format:
 
 {{
   "name": "",
@@ -41,6 +40,8 @@ Resume:
 {resume_text}
 """
 
-        response = self.ollama_service.generate(prompt)
+        # Profile JSON can exceed the shared default output limit of 200 tokens.
+        # A truncated response is not valid JSON and causes resume analysis to fail.
+        response = self.ollama_service.generate(prompt, num_predict=800)
 
         return response
